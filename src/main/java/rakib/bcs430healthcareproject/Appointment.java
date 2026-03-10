@@ -1,9 +1,13 @@
 package rakib.bcs430healthcareproject;
 
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.StringProperty;
+
 /**
  * Model class representing an appointment between a patient and doctor.
  */
 public class Appointment {
+
     private String appointmentId;
     private String patientUid;
     private String doctorUid;
@@ -16,17 +20,32 @@ public class Appointment {
     private String reason;
     private String notes;
     private Long createdAt;
+    private final StringProperty time;
+    private final StringProperty patientName1;
+    private final StringProperty type;
+    private final StringProperty status1;
+    private final StringProperty notes1;
 
-    public Appointment() {
+    public Appointment(StringProperty time, StringProperty patientName1, StringProperty type, StringProperty status1, StringProperty notes1) {
+        this.time = time;
+        this.patientName1 = patientName1;
+        this.type = type;
+        this.status1 = status1;
+        this.notes1 = notes1;
     }
 
     public Appointment(String patientUid, String doctorUid, String patientName,
-                       String doctorName, Long appointmentDateTime) {
+                       String doctorName, Long appointmentDateTime, StringProperty time, StringProperty patientName1, StringProperty type, StringProperty status1, StringProperty notes1) {
         this.patientUid = patientUid;
         this.doctorUid = doctorUid;
         this.patientName = patientName;
         this.doctorName = doctorName;
         this.appointmentDateTime = appointmentDateTime;
+        this.time = time;
+        this.patientName1 = patientName1;
+        this.type = type;
+        this.status1 = status1;
+        this.notes1 = notes1;
         this.status = "SCHEDULED";
         this.createdAt = System.currentTimeMillis();
     }
@@ -126,4 +145,14 @@ public class Appointment {
     public void setCreatedAt(Long createdAt) {
         this.createdAt = createdAt;
     }
+
+
+
+    // Getters for properties (Used by JavaFX TableView)
+    public StringProperty timeProperty() { return time; }
+    public StringProperty patientNameProperty() { return patientName1; }
+    public StringProperty typeProperty() { return type; }
+    public StringProperty statusProperty() { return status; }
+    public StringProperty notesProperty() { return notes; }
+
 }
