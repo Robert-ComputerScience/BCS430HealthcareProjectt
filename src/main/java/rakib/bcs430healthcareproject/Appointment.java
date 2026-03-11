@@ -1,7 +1,7 @@
 package rakib.bcs430healthcareproject;
 
-import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
+import javafx.beans.value.ObservableValue;
 
 /**
  * Model class representing an appointment between a patient and doctor.
@@ -21,7 +21,7 @@ public class Appointment {
     private String notes;
     private Long createdAt;
     private final StringProperty time;
-    private final StringProperty patientName1;
+    private StringProperty patientName1 = null;
     private final StringProperty type;
     private final StringProperty status1;
     private final StringProperty notes1;
@@ -35,7 +35,7 @@ public class Appointment {
     }
 
     public Appointment(String patientUid, String doctorUid, String patientName,
-                       String doctorName, Long appointmentDateTime, StringProperty time, StringProperty patientName1, StringProperty type, StringProperty status1, StringProperty notes1) {
+                       String doctorName, Long appointmentDateTime) {
         this.patientUid = patientUid;
         this.doctorUid = doctorUid;
         this.patientName = patientName;
@@ -48,6 +48,14 @@ public class Appointment {
         this.notes1 = notes1;
         this.status = "SCHEDULED";
         this.createdAt = System.currentTimeMillis();
+    }
+
+    public Appointment(String patientUid, String uid, String patientName, String name, long timestamp, StringProperty time, StringProperty patientName1, StringProperty type, StringProperty status1, StringProperty notes1) {
+        this.time = time;
+        this.patientName1 = patientName1;
+        this.type = type;
+        this.status1 = status1;
+        this.notes1 = notes1;
     }
 
     public String getAppointmentId() {
@@ -152,7 +160,7 @@ public class Appointment {
     public StringProperty timeProperty() { return time; }
     public StringProperty patientNameProperty() { return patientName1; }
     public StringProperty typeProperty() { return type; }
-    public StringProperty statusProperty() { return status; }
-    public StringProperty notesProperty() { return notes; }
+    public ObservableValue<String> statusProperty() { return status; }
+    public ObservableValue<String> notesProperty() { return notes; }
 
 }

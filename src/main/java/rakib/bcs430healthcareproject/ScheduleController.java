@@ -50,8 +50,8 @@ public class ScheduleController implements Initializable {
         colNotes.setCellValueFactory(cell -> cell.getValue().notesProperty());
 
         // Load dummy data
-        appointmentList.add(new Appointment("09:00 AM", "Sarah Smith", "Check-up", "Confirmed", "Annual Physical"));
-        appointmentList.add(new Appointment("10:30 AM", "Mike Johnson", "Surgery", "Pending", "Wisdom Tooth"));
+        appointmentList.add(new Appointment("09:00 AM", "Sarah Smith", "Check-up", "Confirmed", Long.valueOf("Annual Physical")));
+        appointmentList.add(new Appointment("10:30 AM", "Mike Johnson", "Surgery", "Pending", Long.valueOf("Wisdom Tooth")));
 
         appointmentTable.setItems(appointmentList);
     }
@@ -80,7 +80,7 @@ public class ScheduleController implements Initializable {
         String type = comboType.getValue() != null ? comboType.getValue() : "General";
         String notes = txtReason.getText();
 
-        Appointment newAppt = new Appointment(time, name, type, "Scheduled", notes);
+        Appointment newAppt = new Appointment(time, name, type, "Scheduled", Long.valueOf(notes));
 
         // 3. Add to list (Table updates automatically)
         appointmentList.add(newAppt);
